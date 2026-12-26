@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## DelTrack architecture
+- Keep the TanStack Start web scaffold; Android packaging is a later Capacitor step, not Expo, because the user explicitly requests the web-first delivery.
+- Store all personal data in IndexedDB through Dexie behind StorageRepository; never enable Cloud for this local-only product. A SQLite adapter must not require view changes.
+- Separate models, repositories, import parsers, statistics, shared UI, and views in src/features/deltrack; screens consume the storage context rather than Dexie.
+- Initialize browser storage after hydration; no IndexedDB access during SSR.
+- Use immutable exercise snapshots in workout sessions and atomic validated backup replacement to preserve history and data integrity.
